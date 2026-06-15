@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velmora Diamond Hotel and Suites — Ghana's Finest</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="landing-page">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg landing-nav fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-icon"><i class="bi bi-diamond-fill"></i></span>
+        <span class="brand-text">Velmora Diamond Hotel and Suites</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item ms-2">
+            <a href="auth.html" class="btn btn-gold px-4">Book Now</a>
+          </li>
+          <li class="nav-item">
+            <a href="auth.html" class="btn btn-outline-gold px-4">Sign In</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="container h-100">
+      <div class="row h-100 align-items-center justify-content-center text-center">
+        <div class="col-lg-8">
+          <div class="hero-badge mb-3 animate-fade-up">
+            <i class="bi bi-star-fill text-gold me-1"></i>
+            <span>5-Star Luxury Experience in Ghana</span>
+            <i class="bi bi-star-fill text-gold ms-1"></i>
+          </div>
+          <h1 class="hero-title animate-fade-up delay-1">
+            Where Elegance<br/><em>Meets Comfort</em>
+          </h1>
+          <p class="hero-subtitle animate-fade-up delay-2">
+            Experience unparalleled luxury at Velmora Diamond Hotel and Suites — Accra's premier destination for discerning travellers seeking world-class hospitality.
+          </p>
+          <div class="d-flex gap-3 justify-content-center animate-fade-up delay-3 flex-wrap">
+            <a href="auth.html" class="btn btn-gold btn-lg px-5">Reserve Your Stay</a>
+            <a href="#rooms" class="btn btn-glass btn-lg px-5">Explore Rooms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Quick Booking Bar -->
+  <section class="booking-bar py-4">
+    <div class="container">
+      <div class="booking-bar-inner">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label text-gold fw-600 small">CHECK-IN</label>
+            <input type="date" class="form-control booking-input" id="quickCheckin" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label text-gold fw-600 small">CHECK-OUT</label>
+            <input type="date" class="form-control booking-input" id="quickCheckout" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label text-gold fw-600 small">ROOM TYPE</label>
+            <select class="form-select booking-input">
+              <option value="">Any Room Type</option>
+              <option>Standard</option>
+              <option>Deluxe</option>
+              <option>Family</option>
+              <option>Business Suite</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <a href="auth.html" class="btn btn-gold w-100 py-2">
+              <i class="bi bi-search me-2"></i>Check Availability
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section py-5">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-number">250+</div>
+            <div class="stat-label">Luxury Rooms</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-number">15K+</div>
+            <div class="stat-label">Happy Guests</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Years of Excellence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section id="rooms" class="rooms-section py-6">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <div class="section-tag">Our Accommodations</div>
+        <h2 class="section-title">Rooms & Suites</h2>
+        <p class="section-subtitle">Each room is a sanctuary of comfort, meticulously designed with the finest furnishings and modern amenities.</p>
+      </div>
+      <div class="row g-4">
+        <!-- Standard Room -->
+        <div class="col-md-6 col-lg-3">
+          <div class="room-card">
+            <div class="room-img-wrap">
+              <div class="room-img" style="background: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center center / cover no-repeat;">
+                <div class="room-img-icon"><i class="bi bi-house-door"></i></div>
+              </div>
+              <div class="room-badge">From ₵850/night</div>
+            </div>
+            <div class="room-card-body">
+              <h4 class="room-name">Standard Room</h4>
+              <p class="room-desc">Elegantly appointed with premium bedding, city views, and all modern conveniences.</p>
+              <div class="room-features d-flex gap-3 text-muted small mb-3">
+                <span><i class="bi bi-person me-1"></i>2 Guests</span>
+                <span><i class="bi bi-wifi me-1"></i>WiFi</span>
+                <span><i class="bi bi-tv me-1"></i>Smart TV</span>
+                <span><i class="bi bi-cup-hot me-1"></i>Breakfast</span>
+                <span><i class="bi bi-snow me-1"></i>AC</span>
+                <span><i class="bi bi-bed me-1"></i>Queen Bed</span>
+              </div>
+              <a href="auth.html" class="btn btn-outline-gold w-100 btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Deluxe Room -->
+        <div class="col-md-6 col-lg-3">
+          <div class="room-card featured">
+            <div class="featured-ribbon">Popular</div>
+            <div class="room-img-wrap">
+              <div class="room-img" style="background: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center center / cover no-repeat;">
+                <div class="room-img-icon"><i class="bi bi-star"></i></div>
+              </div>
+              <div class="room-badge">From ₵1,450/night</div>
+            </div>
+            <div class="room-card-body">
+              <h4 class="room-name">Deluxe Room</h4>
+              <p class="room-desc">Spacious luxury with panoramic views, premium amenities and personal butler service.</p>
+              <div class="room-features d-flex gap-3 text-muted small mb-3">
+                <span><i class="bi bi-person me-1"></i>2 Guests</span>
+                <span><i class="bi bi-wifi me-1"></i>WiFi</span>
+                <span><i class="bi bi-tv me-1"></i>Smart TV</span>
+                <span><i class="bi bi-cup-hot me-1"></i>Minibar</span>
+                <span><i class="bi bi-egg-fried me-1"></i>Breakfast</span>
+                <span><i class="bi bi-snow me-1"></i>AC</span>
+                <span><i class="bi bi-bed me-1"></i>King Bed</span>
+              </div>
+              <a href="auth.html" class="btn btn-gold w-100 btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Family Room -->
+        <div class="col-md-6 col-lg-3">
+          <div class="room-card">
+            <div class="room-img-wrap">
+              <div class="room-img" style="background: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center center / cover no-repeat;">
+                <div class="room-img-icon"><i class="bi bi-people"></i></div>
+              </div>
+              <div class="room-badge">From ₵2,100/night</div>
+            </div>
+            <div class="room-card-body">
+              <h4 class="room-name">Family Room</h4>
+              <p class="room-desc">Designed for families with connecting rooms, children's amenities and ample space.</p>
+              <div class="room-features d-flex gap-3 text-muted small mb-3">
+                <span><i class="bi bi-person me-1"></i>4 Guests</span>
+                <span><i class="bi bi-wifi me-1"></i>WiFi</span>
+                <span><i class="bi bi-tv me-1"></i>Smart TV</span>
+                <span><i class="bi bi-egg-fried me-1"></i>Breakfast</span>
+                <span><i class="bi bi-snow me-1"></i>AC</span>
+                <span><i class="bi bi-cup-straw me-1"></i>Minibar</span>
+                <span><i class="bi bi-utensils me-1"></i>Family Dining</span>
+                <span><i class="bi bi-balloon me-1"></i>Kids Amenities</span>
+                <span><i class="bi bi-bed me-1"></i>2 Queen Beds</span>
+              </div>
+              <a href="auth.html" class="btn btn-outline-gold w-100 btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Business Suite -->
+        <div class="col-md-6 col-lg-3">
+          <div class="room-card">
+            <div class="room-img-wrap">
+              <div class="room-img" style="background: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center center / cover no-repeat;">
+                <div class="room-img-icon"><i class="bi bi-briefcase"></i></div>
+              </div>
+              <div class="room-badge">From ₵3,200/night</div>
+            </div>
+            <div class="room-card-body">
+              <h4 class="room-name">Business Suite</h4>
+              <p class="room-desc">Executive suite with dedicated workspace, meeting facilities and concierge service.</p>
+              <div class="room-features d-flex gap-3 text-muted small mb-3">
+                <span><i class="bi bi-person me-1"></i>2 Guests</span>
+                <span><i class="bi bi-wifi me-1"></i>WiFi</span>
+                <span><i class="bi bi-tv me-1"></i>Smart TV</span>
+                <span><i class="bi bi-laptop me-1"></i>Office</span>
+                <span><i class="bi bi-egg-fried me-1"></i>Breakfast</span>
+                <span><i class="bi bi-snow me-1"></i>AC</span>
+                <span><i class="bi bi-bed me-1"></i>King Bed</span>
+              </div>
+              <a href="auth.html" class="btn btn-outline-gold w-100 btn-sm">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section id="amenities" class="amenities-section py-6">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <div class="section-tag">World-Class Facilities</div>
+        <h2 class="section-title">Hotel Amenities</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-droplet"></i></div>
+            <div class="amenity-label">Infinity Pool</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-heart-pulse"></i></div>
+            <div class="amenity-label">Spa & Wellness</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-cup-straw"></i></div>
+            <div class="amenity-label">Fine Dining</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-bicycle"></i></div>
+            <div class="amenity-label">Fitness Center</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-wifi"></i></div>
+            <div class="amenity-label">High-Speed WiFi</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="amenity-card text-center">
+            <div class="amenity-icon"><i class="bi bi-car-front"></i></div>
+            <div class="amenity-label">Valet Parking</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about-section py-6">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="about-visual">
+            <div class="about-img-main"></div>
+            <div class="about-badge-float">
+              <div class="text-gold fw-bold fs-2">20</div>
+              <div class="text-sm">Years of<br/>Excellence</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="section-tag mb-3">Our Story</div>
+          <h2 class="section-title mb-4">Ghana's Premier<br/>Luxury Destination</h2>
+          <p class="text-muted mb-4">Velmora Diamond Hotel and Suites stands as a testament to Ghana's rich heritage and modern sophistication. Located in the heart of Accra, we have been the preferred choice of royalty, dignitaries, and discerning travellers since 2004.</p>
+          <p class="text-muted mb-5">Our commitment to flawless service, combined with our stunning architecture inspired by Ghanaian culture, creates an experience that transcends the ordinary.</p>
+          <a href="auth.html" class="btn btn-gold px-5">Begin Your Journey</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="hotel-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+            <span class="brand-icon"><i class="bi bi-diamond-fill"></i></span>
+            <span class="brand-text">Velmora Diamond Hotel and Suites</span>
+          </div>
+          <p class="text-muted small">Ghana's finest five-star luxury hotel, offering unparalleled comfort and elegance in the heart of Accra.</p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading">Hotel</h6>
+          <ul class="footer-links">
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading">Guest</h6>
+          <ul class="footer-links">
+            <li><a href="auth.html">Sign In</a></li>
+            <li><a href="auth.html#signup">Register</a></li>
+            <li><a href="auth.html">Book Room</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-heading">Contact</h6>
+          <div class="footer-contact">
+            <div><i class="bi bi-geo-alt text-gold me-2"></i>1 Independence Avenue, Accra, Ghana</div>
+            <div><i class="bi bi-telephone text-gold me-2"></i>+233 30 277 8800</div>
+            <div><i class="bi bi-envelope text-gold me-2"></i>reservations@velmoradiamond.com.gh</div>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider my-4" />
+      <div class="text-center text-muted small">
+        © 2025 Velmora Diamond Hotel and Suites. All rights reserved. | Crafted with excellence in Ghana 🇬🇭
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Set min dates for booking bar
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('quickCheckin').min = today;
+    document.getElementById('quickCheckout').min = today;
+    document.getElementById('quickCheckin').addEventListener('change', function() {
+      document.getElementById('quickCheckout').min = this.value;
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.landing-nav');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

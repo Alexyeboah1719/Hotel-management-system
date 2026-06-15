@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Housekeeping — Velmora Diamond Hotel and Suites</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dashboard-page">
+
+<div class="sidebar-overlay" onclick="hideSidebar()"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon"><i class="bi bi-diamond-fill"></i></span>
+    <span class="brand-text">Velmora Diamond Hotel and Suites</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Housekeeping</div>
+    <a class="sidebar-link active" data-section="sec-overview" data-title="Dashboard" onclick="setActiveNav('sec-overview')">
+      <i class="bi bi-grid-1x2"></i><span>Overview</span>
+    </a>
+    <a class="sidebar-link" data-section="sec-tasks" data-title="Cleaning Tasks" onclick="setActiveNav('sec-tasks')">
+      <i class="bi bi-brush"></i><span>Cleaning Tasks</span>
+    </a>
+    <a class="sidebar-link" data-section="sec-history" data-title="History" onclick="setActiveNav('sec-history')">
+      <i class="bi bi-clock-history"></i><span>History</span>
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-avatar">HK</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Housekeeper</div>
+      <div class="sidebar-user-role">Housekeeping</div>
+    </div>
+  </div>
+  <button class="sidebar-logout" onclick="logout()">
+    <i class="bi bi-box-arrow-left"></i><span>Sign Out</span>
+  </button>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="btn btn-sm btn-outline-gold d-lg-none" onclick="showSidebar()">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <div class="topbar-title">Housekeeping Dashboard</div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="notif-bell" onclick="toggleNotifDropdown(currentSession.id)">
+        <i class="bi bi-bell"></i>
+        <span class="notif-badge"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notif-dropdown">
+    <div class="notif-header">Notifications</div>
+    <div class="notif-list"></div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="sec-overview" class="page-section active">
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(231,76,60,0.1);color:var(--red)"><i class="bi bi-trash"></i></div>
+          <div class="stat-value" id="hkDirtyCount">0</div>
+          <div class="stat-label text-muted">Dirty Rooms</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(155,89,182,0.1);color:#9b59b6"><i class="bi bi-brush"></i></div>
+          <div class="stat-value" id="hkCleaningCount">0</div>
+          <div class="stat-label text-muted">In Progress</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(46,204,113,0.1);color:var(--green)"><i class="bi bi-check-circle"></i></div>
+          <div class="stat-value" id="hkCleanedToday">0</div>
+          <div class="stat-label text-muted">Cleaned Today</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(52,152,219,0.1);color:var(--blue)"><i class="bi bi-door-open"></i></div>
+          <div class="stat-value" id="hkAvailableCount">0</div>
+          <div class="stat-label text-muted">Available Rooms</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h5 class="panel-title mb-0"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Priority: Dirty Rooms</h5>
+      </div>
+      <div class="panel-card-body" id="hkDirtyRoomsList">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="bi bi-check-circle"></i></div>
+          <div class="empty-state-title">All rooms are clean!</div>
+          <p class="text-muted small">No dirty rooms at the moment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEANING TASKS -->
+  <section id="sec-tasks" class="page-section">
+    <div class="filter-bar mb-3 d-flex flex-wrap gap-2 align-items-center">
+      <h5 class="panel-title mb-0 me-auto">All Cleaning Tasks</h5>
+      <select class="form-select form-select-sm" id="hkStatusFilter" onchange="renderTasks()" style="width:140px">
+        <option value="">All Status</option>
+        <option value="Dirty">Dirty</option>
+        <option value="Cleaning">In Progress</option>
+        <option value="Available">Available</option>
+      </select>
+    </div>
+    <div class="panel-card">
+      <div class="panel-card-body p-0">
+        <div class="table-responsive">
+          <table class="hotel-table" id="hkTasksTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Room</th>
+                <th>Type</th>
+                <th>Floor</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hkTasksBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="sec-history" class="page-section">
+    <div class="panel-card">
+      <div class="panel-card-header">
+        <h5 class="panel-title mb-0"><i class="bi bi-clock-history me-2"></i>Cleaning History</h5>
+      </div>
+      <div class="panel-card-body" id="hkHistoryList">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="bi bi-clock"></i></div>
+          <div class="empty-state-title">No history yet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="auth.js"></script>
+<script src="housekeeping-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velmora Diamond Hotel and Suites — Sign In</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-split">
+    <!-- Left Panel -->
+    <div class="auth-visual d-none d-lg-flex">
+      <div class="auth-visual-overlay"></div>
+      <div class="auth-visual-content">
+        <a href="index.html" class="auth-brand mb-5 d-flex align-items-center gap-2 text-decoration-none">
+          <span class="brand-icon"><i class="bi bi-diamond-fill"></i></span>
+          <span class="brand-text text-white">Velmora Diamond Hotel and Suites</span>
+        </a>
+        <h2 class="auth-visual-title">A World Apart</h2>
+        <p class="auth-visual-sub">Where every moment is crafted for perfection. Join Ghana's most celebrated hotel experience.</p>
+        <div class="auth-visual-stats mt-5">
+          <div class="auth-stat">
+            <div class="auth-stat-num">250+</div>
+            <div class="auth-stat-label">Luxury Rooms</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">4.9★</div>
+            <div class="auth-stat-label">Guest Rating</div>
+          </div>
+          <div class="auth-stat">
+            <div class="auth-stat-num">24/7</div>
+            <div class="auth-stat-label">Concierge</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel / Forms -->
+    <div class="auth-form-panel">
+      <div class="auth-form-inner">
+        <!-- Mobile Brand -->
+        <a href="index.html" class="d-flex d-lg-none align-items-center gap-2 text-decoration-none mb-4">
+          <span class="brand-icon"><i class="bi bi-diamond-fill"></i></span>
+          <span class="brand-text">Velmora Diamond Hotel and Suites</span>
+        </a>
+
+        <!-- Back to Home Button -->
+        <a href="index.html" class="btn btn-outline-secondary btn-sm mb-4">
+          <i class="bi bi-arrow-left me-1"></i> Back to Home
+        </a>
+
+        <!-- Tab Switcher -->
+        <div class="auth-tabs mb-4">
+          <button class="auth-tab active" id="loginTab" onclick="showLogin()">Sign In</button>
+          <button class="auth-tab" id="signupTab" onclick="showSignup()">Register</button>
+        </div>
+
+        <!-- Toast -->
+        <div id="authToast" class="auth-toast d-none"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginForm">
+          <h3 class="auth-form-title mb-1">Welcome Back</h3>
+          <p class="text-muted small mb-4">Sign in to your Velmora Diamond Hotel and Suites account</p>
+
+          <div class="demo-accounts mb-4">
+            <div class="demo-label">Demo Accounts — Click to fill:</div>
+            <div class="demo-pills d-flex flex-wrap gap-2 mt-2">
+              <button class="demo-pill" onclick="fillDemo('guest@velmoradiamond.com','guest123')">
+                <i class="bi bi-person-circle me-1"></i>Guest
+              </button>
+              <button class="demo-pill" onclick="fillDemo('receptionist@velmoradiamond.com','recept123')">
+                <i class="bi bi-headset me-1"></i>Receptionist
+              </button>
+              <button class="demo-pill" onclick="fillDemo('manager@velmoradiamond.com','manager123')">
+                <i class="bi bi-person-badge me-1"></i>Manager
+              </button>
+              <button class="demo-pill" onclick="fillDemo('housekeeper@velmoradiamond.com','house123')">
+                <i class="bi bi-brush me-1"></i>Housekeeper
+              </button>
+            </div>
+          </div>
+
+          <form id="loginFormEl" onsubmit="handleLogin(event)">
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="loginEmail" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required />
+                <button type="button" class="input-group-text btn-toggle-pw" onclick="togglePw('loginPassword', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 py-2 mb-3" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="spinner-border spinner-border-sm d-none" id="loginSpinner"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupForm" class="d-none">
+          <h3 class="auth-form-title mb-1">Create Account</h3>
+          <p class="text-muted small mb-4">Register as a guest to start booking</p>
+          <form id="signupFormEl" onsubmit="handleSignup(event)">
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">First Name</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="signupFirst" placeholder="John" required />
+                </div>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Last Name</label>
+                <div class="input-group auth-input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="signupLast" placeholder="Doe" required />
+                </div>
+              </div>
+            </div>
+            <div class="mb-3 mt-3">
+              <label class="form-label">Email Address</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="signupEmail" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                <input type="tel" class="form-control" id="signupPhone" placeholder="+233 XX XXX XXXX" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="signupPassword" placeholder="Min 6 characters" required minlength="6" />
+                <button type="button" class="input-group-text btn-toggle-pw" onclick="togglePw('signupPassword', this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Confirm Password</label>
+              <div class="input-group auth-input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control" id="signupConfirm" placeholder="Re-enter password" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 py-2 mb-3">
+              <span class="btn-text">Create Account</span>
+              <span class="spinner-border spinner-border-sm d-none" id="signupSpinner"></span>
+            </button>
+            <p class="text-muted small text-center">By registering, you agree to our Terms of Service and Privacy Policy</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    // Initialize default data on page load
+    seedDefaultData();
+    
+    // Check if redirected from signup link on landing
+    if (window.location.hash === '#signup') showSignup();
+  </script>
+</body>
+</html>
